@@ -1,2 +1,2 @@
 generated_utc,coverage_end,last_complete_year,frozen_history_end,charts_built_for_year,expected_refresh_days,w1,w2,w3,w4,w5,w6,w7,w8,health_state,health_note,health_tabs
-2026-11-18 16:40:55,2026-11-18 15:00,2025,2025,2025,10,2019,2020,2021,2022,2023,2024,2025,2026,ok,,
+2026-11-26 17:58:40,2026-11-26 16:00,2025,2025,2025,10,2019,2020,2021,2022,2023,2024,2025,2026,stale-series,load IT_CSUD from stored data to 2026-11-18T15:30+00:00 (8d old); load IT_CALA from stored data to 2026-11-18T15:30+00:00 (8d old),D_NetloadDuck
