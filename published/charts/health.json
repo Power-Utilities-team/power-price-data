@@ -1,24 +1,8 @@
 {
- "state": "ok-on-stored-data",
- "at": "2026-11-26T18:00:25+00:00",
- "reason": "load IT_CSUD: fetch failed, published from stored data to 2026-11-18T15:30+00:00 (8d old); load IT_CALA: fetch failed, published from stored data to 2026-11-18T15:30+00:00 (8d old)",
- "series": [
-  "load IT_CALA",
-  "load IT_CSUD"
- ],
+ "state": "ok",
+ "at": "2026-12-03T09:23:10+00:00",
+ "reason": "",
+ "series": [],
  "fatal": [],
- "stale": [
-  {
-   "series": "load IT_CSUD",
-   "file": "IT_load_IT_CSUD_2026.parquet",
-   "covers_to": "2026-11-18T15:30+00:00",
-   "days_old": 8
-  },
-  {
-   "series": "load IT_CALA",
-   "file": "IT_load_IT_CALA_2026.parquet",
-   "covers_to": "2026-11-18T15:30+00:00",
-   "days_old": 8
-  }
- ]
+ "stale": []
 }
