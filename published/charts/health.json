@@ -1,10 +1,16 @@
 {
  "state": "failed",
- "at": "2026-12-18T17:14:36+00:00",
- "run": "https://github.com/Power-Utilities-team/power-price-data/actions/runs/50340910040",
+ "at": "2026-12-18T19:53:30+00:00",
+ "run": "https://github.com/Power-Utilities-team/power-price-data/actions/runs/50373907311",
  "reason": "the run failed after the fetch step \u2014 see the run log",
  "series": [
   "load",
+  "load IT_CALA",
+  "load IT_CNOR",
+  "load IT_CSUD",
+  "load IT_NORD",
+  "load IT_SARD",
+  "load IT_SICI",
   "load IT_SUD"
  ],
  "retryable": true,
@@ -12,9 +18,69 @@
  "fatal": [],
  "stale": [
   {
+   "series": "load",
+   "file": "PT_load_2026.parquet",
+   "covers_to": "2026-12-18T15:00+00:00",
+   "days_old": 0
+  },
+  {
+   "series": "load",
+   "file": "DE_load_2026.parquet",
+   "covers_to": "2026-12-18T15:00+00:00",
+   "days_old": 0
+  },
+  {
+   "series": "load",
+   "file": "FR_load_2026.parquet",
+   "covers_to": "2026-12-18T15:45+00:00",
+   "days_old": 0
+  },
+  {
+   "series": "load",
+   "file": "IT_load_2026.parquet",
+   "covers_to": "2026-12-18T15:45+00:00",
+   "days_old": 0
+  },
+  {
+   "series": "load IT_NORD",
+   "file": "IT_load_IT_NORD_2026.parquet",
+   "covers_to": "2026-12-18T15:45+00:00",
+   "days_old": 0
+  },
+  {
+   "series": "load IT_CNOR",
+   "file": "IT_load_IT_CNOR_2026.parquet",
+   "covers_to": "2026-12-18T15:45+00:00",
+   "days_old": 0
+  },
+  {
+   "series": "load IT_CSUD",
+   "file": "IT_load_IT_CSUD_2026.parquet",
+   "covers_to": "2026-12-18T15:45+00:00",
+   "days_old": 0
+  },
+  {
    "series": "load IT_SUD",
    "file": "IT_load_IT_SUD_2026.parquet",
    "covers_to": "2026-12-18T13:30+00:00",
+   "days_old": 0
+  },
+  {
+   "series": "load IT_CALA",
+   "file": "IT_load_IT_CALA_2026.parquet",
+   "covers_to": "2026-12-18T15:45+00:00",
+   "days_old": 0
+  },
+  {
+   "series": "load IT_SICI",
+   "file": "IT_load_IT_SICI_2026.parquet",
+   "covers_to": "2026-12-18T15:45+00:00",
+   "days_old": 0
+  },
+  {
+   "series": "load IT_SARD",
+   "file": "IT_load_IT_SARD_2026.parquet",
+   "covers_to": "2026-12-18T15:45+00:00",
    "days_old": 0
   },
   {
