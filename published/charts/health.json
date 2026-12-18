@@ -1,49 +1,21 @@
 {
  "state": "failed",
- "at": "2026-12-18T14:24:20+00:00",
- "run": "https://github.com/Power-Utilities-team/power-price-data/actions/runs/50310905743",
+ "at": "2026-12-18T17:14:36+00:00",
+ "run": "https://github.com/Power-Utilities-team/power-price-data/actions/runs/50340910040",
  "reason": "the run failed after the fetch step \u2014 see the run log",
  "series": [
   "load",
-  "load IT_SARD",
-  "price IT_CSUD",
-  "price IT_SARD",
-  "price IT_SUD",
-  "price PT"
+  "load IT_SUD"
  ],
  "retryable": true,
  "stuck": "",
  "fatal": [],
  "stale": [
   {
-   "series": "price IT_CSUD",
-   "file": "IT_price_IT_CSUD_2026.parquet",
-   "covers_to": "2026-12-11T00:00+00:00",
-   "days_old": 7
-  },
-  {
-   "series": "price IT_SUD",
-   "file": "IT_price_IT_SUD_2026.parquet",
-   "covers_to": "2026-12-11T00:00+00:00",
-   "days_old": 7
-  },
-  {
-   "series": "price IT_SARD",
-   "file": "IT_price_IT_SARD_2026.parquet",
-   "covers_to": "2026-12-11T00:00+00:00",
-   "days_old": 7
-  },
-  {
-   "series": "load IT_SARD",
-   "file": "IT_load_IT_SARD_2026.parquet",
-   "covers_to": "2026-12-10T23:30+00:00",
-   "days_old": 7
-  },
-  {
-   "series": "price PT",
-   "file": "PT_price_PT_2026.parquet",
-   "covers_to": "2026-12-11T00:00+00:00",
-   "days_old": 7
+   "series": "load IT_SUD",
+   "file": "IT_load_IT_SUD_2026.parquet",
+   "covers_to": "2026-12-18T13:30+00:00",
+   "days_old": 0
   },
   {
    "series": "load",
