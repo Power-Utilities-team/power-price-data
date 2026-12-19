@@ -210,6 +210,24 @@
      "to": "229.72"
     }
    ]
+  },
+  {
+   "accepted": "2026-12-19",
+   "by": "Fred Hill (card 'Italy 9 Nov', «Accept»)",
+   "failed_run": "https://github.com/Power-Utilities-team/power-price-data/actions/runs/50492541238",
+   "reason": "ENTSO-E restated Italian generation for 9 Nov 2026",
+   "evidence": [
+    "Between run 50403720641 (18 Dec 22:41) and run 50492541238 (19 Dec 13:22) ENTSO-E filled 92 empty quarter-hour cells for IT on 2026-11-09 and revised 11 generation categories (Solar, Other, run-of-river, gas among them); the peak-hour solar share moved 19.3 -> 16.9. No code change between the runs other than the accept list."
+   ],
+   "cells": [
+    {
+     "feed": "g1_solar_peakhour",
+     "row": "2026-11-09",
+     "col": "IT",
+     "from": "19.3",
+     "to": "16.9"
+    }
+   ]
   }
  ]
 }
