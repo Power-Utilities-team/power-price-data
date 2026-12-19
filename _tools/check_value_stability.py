@@ -109,6 +109,28 @@ WINDOW_RE = re.compile(r"_w\d+$")
 ROW_YEAR_RE = re.compile(r"^(\d{4})$")
 ROW_MONTH_RE = re.compile(r"^(\d{4})-(\d{2})(?:-\d{2})?$")
 
+# ACCEPTED CORRECTIONS (2026-12-19, Fred's card 'Price fix' «Accept list»). A settled value
+# may move only for a cause someone has established and Fred has accepted. Each entry names
+# one cell by feed, row key and column, with the exact baseline value ("from") and the value
+# the investigation found ("to"). The cell passes only while the baseline still holds "from"
+# and the new value sits within the feed's ordinary tolerance of "to". Once published, the
+# baseline holds the new value, so the entry never matches again: it is a record, not a
+# standing exemption. Tolerances above are untouched.
+ACCEPTED_FILE = os.path.join(ROOT, "_tools", "accepted_changes.json")
+
+
+def load_accepted(path: str = ACCEPTED_FILE) -> dict:
+    """{(feed, row, col): (from_str, to_float, reason)}; empty when the file is absent."""
+    if not os.path.exists(path):
+        return {}
+    import json
+    out = {}
+    for batch in json.load(open(path, encoding="utf-8")).get("batches", []):
+        why = f"{batch.get('accepted', '')} {batch.get('reason', '')}".strip()
+        for c in batch.get("cells", []):
+            out[(c["feed"], str(c["row"]), c["col"])] = (str(c["from"]).strip(), float(c["to"]), why)
+    return out
+
 
 def git_show(ref: str, relpath: str) -> str | None:
     r = subprocess.run(["git", "show", f"{ref}:{relpath}"],
@@ -185,8 +207,12 @@ def _num(v):
         return None
 
 
-def compare(before: str, now: str, tol_pct: float, today: date):
-    """Every settled cell whose value moved beyond tolerance, or vanished."""
+def compare(before: str, now: str, tol_pct: float, today: date,
+            accepted: dict | None = None, feed: str = ""):
+    """Every settled cell whose value moved beyond tolerance, or vanished.
+
+    A move listed in `accepted` (see ACCEPTED_FILE) is reported with why="accepted: ..."
+    and is not a failure; callers count only the others."""
     rb = list(csv.reader(io.StringIO(before)))
     rn = list(csv.reader(io.StringIO(now)))
     if not rb or not rn:
@@ -231,6 +257,11 @@ def compare(before: str, now: str, tol_pct: float, today: date):
                 continue
             pct = delta / max(abs(fb), 1e-9) * 100
             if pct > tol_pct:
+                acc = (accepted or {}).get((feed, key, col))
+                if acc and acc[0] == b and \
+                        abs(fn - acc[1]) <= max(ABS_FLOOR, abs(acc[1]) * tol_pct / 100):
+                    out.append((key, col, b, n, f"accepted: {acc[2][:90]}"))
+                    continue
                 out.append((key, col, b, n, f"{pct:.2f}% > {tol_pct}%"))
     return out
 
@@ -253,6 +284,7 @@ def check(ref: str, today: date, verbose: bool = True, now_ref: str | None = Non
     history, the guard must be silent on the ordinary ones and speak on the known-bad ones.
     A guard nobody has replayed is a guess."""
     bad = 0
+    accepted = load_accepted()
     for rel in published_csvs(now_ref):
         stem = os.path.splitext(os.path.basename(rel))[0]
         before = git_show(ref, rel)
@@ -266,7 +298,16 @@ def check(ref: str, today: date, verbose: bool = True, now_ref: str | None = Non
             with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
                 now = fh.read()
         tol = PRICE_PCT if stem in PRICE_FEEDS else DERIVED_PCT
-        moved = compare(before, now, tol, today)
+        allmoved = compare(before, now, tol, today, accepted, stem)
+        ok = [m for m in allmoved if m[4].startswith("accepted:")]
+        moved = [m for m in allmoved if not m[4].startswith("accepted:")]
+        if ok and verbose:
+            print(f"\n  {rel}  ({len(ok)} settled value(s) moved as accepted in "
+                  f"_tools/accepted_changes.json)")
+            for key, col, b, n, why in ok[:12]:
+                print(f"    {key:<14} {col:<24} {b} -> {n}   ({why})")
+            if len(ok) > 12:
+                print(f"    ... and {len(ok) - 12} more")
         if moved:
             bad += len(moved)
             if verbose:
@@ -306,7 +347,11 @@ def main():
               f"  2. A unit, timezone or aggregation change in the build.\n"
               f"  3. A genuine ENTSO-E restatement larger than anything measured so far —\n"
               f"     possible, and the one case where widening a tolerance is the right fix.\n"
-              f"Establish which before publishing. Do not widen a tolerance to make this pass.")
+              f"  4. Late-arriving upstream data filling a gap the baseline had (a missing\n"
+              f"     day or half-hours published weeks later): the 2026-12-19 case.\n"
+              f"Establish which before publishing. Do not widen a tolerance to make this pass.\n"
+              f"Once the cause is established and accepted, list the cells in\n"
+              f"_tools/accepted_changes.json (exact old value, the new value, the reason).")
         return 1
     print("value stability: ok — every settled value held")
     return 0

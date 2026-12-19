@@ -130,6 +130,35 @@ def health():
     return "stale-series", "; ".join(parts), tabs_for(seen)
 
 
+def incomplete_months(c: dict, frozen_end) -> list[str]:
+    """Closed months after the frozen history whose PRICE series has missing hours.
+
+    WHY (2026-12-19, Fred's card 'Gap check'). On 11 Dec November went out with the whole
+    21 Nov delivery day missing for DE and FR, and every check passed: coverage asks whether a
+    month is present, not whether it is complete. ENTSO-E served the day a week later and the
+    next run then tripped the settled-value check. Flagging it at publish time says so when it
+    happens. It warns and never stops the publish: a gap ENTSO-E has not filled is still the
+    best data there is.
+    """
+    p = os.path.join(cfg.PROC_DIR, "hourly_master.parquet")
+    if not os.path.exists(p):
+        return []
+    df = pd.read_parquet(p, columns=["country", "ts_utc", "price"])
+    t = pd.to_datetime(df["ts_utc"], utc=True)
+    lcm = c.get("last_complete_month")                      # (year, month)
+    if not lcm:
+        return []
+    first = int(frozen_end) + 1 if str(frozen_end).strip() else t.dt.year.max()
+    ym = t.dt.year * 100 + t.dt.month
+    keep = (t.dt.year >= first) & (ym <= lcm[0] * 100 + lcm[1])
+    d = df[keep].assign(ym=ym[keep])
+    miss = d[d["price"].isna()].groupby(["country", "ym"]).size()
+    out = []
+    for (country, k), n in miss.items():
+        out.append(f"{country} {k // 100}-{k % 100:02d}: {n} h of price missing")
+    return out
+
+
 def main():
     c = cutoffs()
 
@@ -154,6 +183,13 @@ def main():
     # re-point every one of those formulas at the wrong field.
     row["health_state"], row["health_note"], _tabs = health()
     row["health_tabs"] = ", ".join(_tabs)
+    # Said in the note, not the state: the Status sheet keys its banner on
+    # health_state == "stale-series", and a new state value would need a workbook rebuild.
+    gaps = incomplete_months(c, frozen_end)
+    if gaps:
+        msg = "closed month with missing price hours: " + "; ".join(gaps)
+        row["health_note"] = "; ".join(x for x in (row["health_note"], msg) if x)
+        print(f"::warning title=Closed month incomplete::{msg}", flush=True)
 
     # Rolling-window labels (w1..wN), read directly by the annual bar charts' series
     # names. These are the ONLY reason the legend can roll on a refresh: a chart series

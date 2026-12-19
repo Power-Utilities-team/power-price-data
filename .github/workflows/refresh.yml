@@ -593,6 +593,10 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 20        # a checkout, a copy and a push
+    # Read by `notify`: a settled-value failure repeats identically on every re-run, so the
+    # health record must not invite the repair workflow to retry it (2026-12-19).
+    outputs:
+      stuck: ${{ steps.stability.outputs.stuck }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -675,7 +679,16 @@ jobs:
       # Runs AFTER the coverage guard because that one is cheaper and its message is simpler,
       # so where both would fire the reader gets the plainer of the two first.
       - name: Assert no settled value has changed
-        run: python _tools/check_value_stability.py --baseline origin/main
+        id: stability
+        # NOT RETRYABLE (2026-12-19, Fred's card 'Repair loop'). On 18 Dec three repair runs
+        # each re-ran the whole refresh into this same check. Nothing a re-fetch does can clear
+        # it: a person has to establish the cause, then list accepted cells in
+        # _tools/accepted_changes.json. So say so, and `notify` marks the record not retryable.
+        run: |
+          python _tools/check_value_stability.py --baseline origin/main || {
+            echo "stuck=settled values moved on closed periods; needs the cause established and the cells accepted in _tools/accepted_changes.json" >> "$GITHUB_OUTPUT"
+            exit 1
+          }
 
       - name: Commit published data
         run: |
@@ -774,6 +787,7 @@ jobs:
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           RUN_STATE: ${{ contains(needs.*.result, 'failure') && 'failed' || 'cancelled' }}
+          PUBLISH_STUCK: ${{ needs.publish.outputs.stuck }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -805,6 +819,13 @@ jobs:
           retryable = not stuck
           stuck_why = ("; ".join(f"{g['series']}: {g.get('cause','?')}" for g in stuck)
                        if stuck else "")
+          # A publish-stage check that no re-run can clear (2026-12-19): the settled-value
+          # guard. The fetched series are fine, so `series` stays as recorded, but a repair
+          # would only reproduce the failure.
+          publish_stuck = os.environ.get("PUBLISH_STUCK", "").strip()
+          if publish_stuck:
+              retryable = False
+              stuck_why = "; ".join(x for x in (stuck_why, publish_stuck) if x)
           out = {
               "state": state,
               "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
@@ -814,6 +835,7 @@ jobs:
               # an empty list, which would read as "nothing was wrong".
               "reason": ("; ".join(f"{g['series']}: {g['why']}" for g in fatal) if fatal
                          else "the run was stopped before it finished" if state == "cancelled"
+                         else publish_stuck if publish_stuck
                          else "the run failed after the fetch step — see the run log"),
               "series": sorted(series),
               "retryable": retryable,
