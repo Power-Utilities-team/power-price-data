@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-11T00:29:31Z",
+  "generated_utc": "2026-12-19T15:57:05Z",
   "tables": {
     "neg_hours": {
       "rows": 48,
@@ -53,7 +53,7 @@
       ]
     },
     "daily_minmax": {
-      "rows": 17406,
+      "rows": 17460,
       "cols": [
         "country",
         "year",
