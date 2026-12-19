@@ -1,11 +1,11 @@
 {
  "state": "failed",
- "at": "2026-12-18T23:08:26+00:00",
- "run": "https://github.com/Power-Utilities-team/power-price-data/actions/runs/50403720641",
- "reason": "the run failed after the fetch step \u2014 see the run log",
+ "at": "2026-12-19T13:36:08+00:00",
+ "run": "https://github.com/Power-Utilities-team/power-price-data/actions/runs/50492541238",
+ "reason": "settled values moved on closed periods; needs the cause established and the cells accepted in _tools/accepted_changes.json",
  "series": [],
- "retryable": true,
- "stuck": "",
+ "retryable": false,
+ "stuck": "settled values moved on closed periods; needs the cause established and the cells accepted in _tools/accepted_changes.json",
  "fatal": [],
  "stale": []
 }
