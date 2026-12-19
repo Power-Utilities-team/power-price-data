@@ -1,0 +1,215 @@
+{
+ "_about": "Settled values allowed to move once, after the cause was established and accepted. Read by _tools/check_value_stability.py. Each cell passes only while the baseline still holds 'from' and the new value is within the feed's ordinary tolerance of 'to'. Tolerances are never changed here. Add a batch per accepted case; old batches stay as the record.",
+ "batches": [
+  {
+   "accepted": "2026-12-19",
+   "by": "Fred Hill (card 'Price fix', «Accept list»)",
+   "failed_run": "https://github.com/Power-Utilities-team/power-price-data/actions/runs/50310905743",
+   "reason": "late-arriving upstream data filled gaps in the 11 Dec baseline",
+   "evidence": [
+    "No code commits between run 48680919028 (11 Dec, good) and 50310905743 (18 Dec); pinned libraries identical; label-drift check passed.",
+    "DE and FR: the 11 Dec publish lacked the whole 21 Nov 2026 delivery day (2026-11-20 23:00 to 2026-11-21 22:00 UTC). Removing that day from the 18 Dec ENTSO-E pull reproduces every old value exactly (DE November mean 238.82, every DE and FR hour-of-day value). The 18 Dec pull matches Fraunhofer Energy-Charts (SMARD) on all 2,880 November quarter-hours for DE-LU and FR.",
+    "GB 2026-07-13: Elexon AGPT published the 11:30, 12:00 and 12:30 settlement periods on 2026-12-14 16:51 UTC; fetch_uk windows AGPT by publish time, so they merged in and the 12:00 hour became the day's peak solar hour (46.5% vs 61.2% at 14:00).",
+    "IT 2026-11-05 and 2026-11-06: implied old generation totals 3.9 GW and 5.8 GW lower at the peak solar hour; consistent with late-filled Italian generation; the 11 Dec raw store was overwritten, so not separately provable."
+   ],
+   "cells": [
+    {
+     "feed": "figA_monthly_price",
+     "row": "2026-11-01",
+     "col": "DE",
+     "from": "238.82",
+     "to": "237.12"
+    },
+    {
+     "feed": "g1_solar_peakhour",
+     "row": "2026-07-13",
+     "col": "GB",
+     "from": "61.2",
+     "to": "46.5"
+    },
+    {
+     "feed": "g1_solar_peakhour",
+     "row": "2026-11-05",
+     "col": "IT",
+     "from": "28.9",
+     "to": "25.8"
+    },
+    {
+     "feed": "g1_solar_peakhour",
+     "row": "2026-11-06",
+     "col": "IT",
+     "from": "18.5",
+     "to": "15.6"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "5",
+     "col": "DE_2026_M11",
+     "from": "227.63",
+     "to": "226.07"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "6",
+     "col": "DE_2026_M11",
+     "from": "264.11",
+     "to": "261.65"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "7",
+     "col": "DE_2026_M11",
+     "from": "274.94",
+     "to": "272.3"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "8",
+     "col": "DE_2026_M11",
+     "from": "257.8",
+     "to": "255.28"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "9",
+     "col": "DE_2026_M11",
+     "from": "240.09",
+     "to": "237.88"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "9",
+     "col": "FR_2026_M11",
+     "from": "206.66",
+     "to": "205.62"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "10",
+     "col": "DE_2026_M11",
+     "from": "226.73",
+     "to": "224.48"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "10",
+     "col": "FR_2026_M11",
+     "from": "192.56",
+     "to": "191.53"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "11",
+     "col": "DE_2026_M11",
+     "from": "220.99",
+     "to": "218.6"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "11",
+     "col": "FR_2026_M11",
+     "from": "190.43",
+     "to": "189.18"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "12",
+     "col": "DE_2026_M11",
+     "from": "225.16",
+     "to": "222.58"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "12",
+     "col": "FR_2026_M11",
+     "from": "182.73",
+     "to": "181.71"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "13",
+     "col": "DE_2026_M11",
+     "from": "239.5",
+     "to": "237.3"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "14",
+     "col": "DE_2026_M11",
+     "from": "264.9",
+     "to": "262.58"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "15",
+     "col": "DE_2026_M11",
+     "from": "292.08",
+     "to": "289.38"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "16",
+     "col": "DE_2026_M11",
+     "from": "306.56",
+     "to": "303.81"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "16",
+     "col": "FR_2026_M11",
+     "from": "278.08",
+     "to": "276.4"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "17",
+     "col": "DE_2026_M11",
+     "from": "299.27",
+     "to": "296.98"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "17",
+     "col": "FR_2026_M11",
+     "from": "290.56",
+     "to": "288.72"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "18",
+     "col": "DE_2026_M11",
+     "from": "286.42",
+     "to": "284.44"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "18",
+     "col": "FR_2026_M11",
+     "from": "283.88",
+     "to": "282.05"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "19",
+     "col": "DE_2026_M11",
+     "from": "260.96",
+     "to": "259.3"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "19",
+     "col": "FR_2026_M11",
+     "from": "257.94",
+     "to": "256.38"
+    },
+    {
+     "feed": "g2_price_by_month",
+     "row": "20",
+     "col": "FR_2026_M11",
+     "from": "230.93",
+     "to": "229.72"
+    }
+   ]
+  }
+ ]
+}
