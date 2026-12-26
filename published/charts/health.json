@@ -1,8 +1,40 @@
 {
- "state": "ok",
- "at": "2026-12-19T15:58:48+00:00",
- "reason": "",
- "series": [],
+ "state": "failed",
+ "at": "2026-12-26T14:35:03+00:00",
+ "run": "https://github.com/Power-Utilities-team/power-price-data/actions/runs/51959941213",
+ "reason": "settled values moved on closed periods; needs the cause established and the cells accepted in _tools/accepted_changes.json",
+ "series": [
+  "generation",
+  "price IT_CALA",
+  "price IT_CNOR"
+ ],
+ "retryable": false,
+ "stuck": "settled values moved on closed periods; needs the cause established and the cells accepted in _tools/accepted_changes.json",
  "fatal": [],
- "stale": []
+ "stale": [
+  {
+   "series": "price IT_CNOR",
+   "file": "IT_price_IT_CNOR_2026.parquet",
+   "covers_to": "2026-12-19T15:00+00:00",
+   "days_old": 6
+  },
+  {
+   "series": "price IT_CALA",
+   "file": "IT_price_IT_CALA_2026.parquet",
+   "covers_to": "2026-12-19T15:00+00:00",
+   "days_old": 6
+  },
+  {
+   "series": "generation",
+   "file": "ES_generation_2026.parquet",
+   "covers_to": "2026-12-19T14:45+00:00",
+   "days_old": 6
+  },
+  {
+   "series": "generation",
+   "file": "FR_generation_2026.parquet",
+   "covers_to": "2026-12-19T14:45+00:00",
+   "days_old": 6
+  }
+ ]
 }
